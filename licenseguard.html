@@ -129,19 +129,36 @@ footer{text-align:center;color:#484f58;font-size:.68rem;padding-top:2rem;border-
 
 <!-- Email Capture -->
 <div class="capture-card">
-  <h2 class="capture-title">&check; Get Early Access — Free for the First 200 Users</h2>
+  <h2 class="capture-title">&#10004; Get Early Access — Free for the First 200 Users</h2>
   <p class="capture-subtitle">Join the waitlist. We'll notify you when your state is ready and send a reminder on Day 1.</p>
   
-  <form id="licenseguard-form" autocomplete="off">
-    <input type="text" id="lgl-name" class="lead-input" placeholder="Your name" required style="min-width:200px;width:auto"><br><br>
-    <input type="email" id="lgl-email" class="lead-input" placeholder="your@email.com" required style="min-width:200px;width:auto">
-    <select id="lgl-state-select" class="captured-input">
+  <!-- Primary: FormSubmit.co form (POST to external service, no JS needed) -->
+  <form action="https://formsubmit.co/andrey.derevianko@gmail.com" method="POST" id="lg-form-primary">
+    <input type="hidden" name="_subject" value="LicenseGuard Waitlist Signup">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" id="lg-next-url" value="">
+    
+    <input type="text" name="name" class="lead-input" placeholder="Your name" required style="min-width:200px;width:auto"><br><br>
+    <input type="email" name="email" class="lead-input" placeholder="your@email.com" required style="min-width:200px;width:auto">
+    <select name="state" id="lgl-state-select-primary" class="captured-input">
       <option value="">Select...</option>
     </select><br><br>
     
-    <input type="text" id="lgl-role" class="lead-input" placeholder="License type (agent, broker, etc.)" required style="min-width:200px;width:auto"><br><br>
+    <input type="text" name="license_type" class="lead-input" placeholder="License type (agent, broker, etc.)" required style="min-width:200px;width:auto"><br><br>
     
-    <button type="submit" id="join-btn" class="capture-btn">Join Waitlist &rarr;</button>
+    <button type="submit" id="join-btn-primary" class="capture-btn">Join Waitlist &rarr;</button>
+  </form>
+  
+  <!-- Backup form (hidden, for JS fallback) -->
+  <form action="https://formsubmit.co/andrey.derevianko@gmail.com" method="POST" id="lg-form-javascript" style="display:none;">
+    <input type="hidden" name="_subject" value="LicenseGuard Waitlist Signup">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="name" id="js-name">
+    <input type="email" name="email" id="js-email">
+    <input type="text" name="state" id="js-state">
+    <input type="text" name="license_type" id="js-role">
   </form>
   
   <div id="success-msg" class="success-msg">&#10004; You are on the list. We will keep you updated.</div>
@@ -194,64 +211,45 @@ footer{text-align:center;color:#484f58;font-size:.68rem;padding-top:2rem;border-
 </div><!-- container -->
 
 <script>
-// State button selection + sync with dropdown
-const selectedState = new Set();
+// State button selection + sync with dropdown (FormSubmit uses form name attributes)
 const stateBtns = document.querySelectorAll('.state-btn');
-const stateSelect = document.getElementById('lgl-state-select');
 
-// Populate select from buttons
-const stateMap = {};  
-stateBtns.forEach(btn => {
-    const abbrev = btn.dataset.state;
-    const name = btn.textContent.trim();
-    stateMap[abbrev] = name;
-    stateSelect.innerHTML += '<option value="' + abbrev + '">' + name;
-    
-    btn.addEventListener('click', function() {
-        if (selectedState.has(abbrev)) {
-            selectedState.delete(abbrev);
-            this.classList.remove('selected');
-        } else {
-            // single-select mode: clear previous, select current  
-            selectedState.clear();
-            stateBtns.forEach(b => b.classList.remove('selected'));
-            selectedState.add(abbrev);
-            this.classList.add('selected');
-            stateSelect.value = abbrev;
+// Populate primary select from buttons
+const primarySelect = document.getElementById('lgl-state-select-primary');
+if (primarySelect) {
+    const options = primarySelect.innerHTML;
+    stateBtns.forEach(function(btn) {
+        var abbrev = btn.dataset.state;
+        if (!options.includes(abbrev)) {
+            primarySelect.innerHTML += '<option value="' + abbrev + '">' + btn.textContent.trim();
         }
-        stateSelect.value = abbreviation || '';  // single select: dropdown reflects selection
     });
-});
 
-// Sync dropdown with buttons
-stateSelect.addEventListener('change', function() {
-    if (this.value) {
-        selectedState.clear();
+    stateBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            stateBtns.forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            primarySelect.value = this.dataset.state;
+            // Also sync backup form's hidden input
+            var jsState = document.getElementById('js-state');
+            if (jsState) jsState.value = this.dataset.state;
+        });
+    });
+
+    // Sync dropdown buttons
+    primarySelect.addEventListener('change', function() {
         stateBtns.forEach(b => b.classList.remove('selected'));
-        const btn = document.querySelector('.state-btn[data-state="' + this.value + '"]');
-        if (btn) { selectedState.add(this.value); btn.classList.add('selected'); }
-    }
-});
+        var btn = document.querySelector('.state-btn[data-state="' + this.value + '"]');
+        if (btn) { btn.classList.add('selected'); }
+        // Keep backup form in sync
+        var jsState = document.getElementById('js-state');
+        if (jsState) jsState.value = this.value;
+    });
+}
 
-// Form submission — mailto: pattern consistent with prior experiments
-const form = document.getElementById('licenseguard-form');
-form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const name = encodeURIComponent(document.getElementById('lgl-name').value.trim());
-    const email = encodeURIComponent(document.getElementById('lgl-email').value.trim());
-    const state = selectedState.values().next().value || 'multiple';
-    const role = encodeURIComponent(document.getElementById('lgl-role').value.trim());
-    
-    // Compose mailto with lead data (matches prior experiment pattern)  
-    const subject = 'LicenseGuard Waitlist Signup';
-    const body = 'Name: ' + decodeURIComponent(name) + '%0AEmail: ' + decodeURIComponent(email) + '%0AState(s): ' + state + '%0ALicense Type: ' + decodeURIComponent(role);
-    
-    window.location.href = 'mailto:andrey.derevianko@gmail.com?subject=' + subject + '&body=' + body;
-    
-    // Show success message  
-    document.getElementById('success-msg').classList.add('visible');
-    document.getElementById('join-btn').innerHTML = '&#10004; Done';
-    document.getElementById('join-btn').disabled = true;
-});
+// Success redirect parameter from FormSubmit
+if (new URLSearchParams(window.location.search).get('subscribed') === '1') {
+    var msg = document.getElementById('success-msg');
+    if (msg) msg.classList.add('visible');
+}
 </script>
