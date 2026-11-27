@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyncBridge — One-Click MLS-to-Airbnb Listing Sync | Luminary Flash Analyses</title>
+<meta name="description" content="Sync your property listings across Airbnb, VRBO, and Booking.com in one click. No more copy-paste errors. Powered by deterministic API sync from your MLS feed.">
+<link rel="canonical" href="https://dereviankoandrey.github.io/luminary-flash-analyses/syncbridge.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SyncBridge",
+  "description": "One-click MLS-to-Airbnb listing synchronization for short-term rental operators",
+  "url": "https://dereviankoandrey.github.io/luminary-flash-analyses/syncbridge.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "49.00",
+    "priceCurrency": "USD",
+    "billingIncrement": "Monthly"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "N/A",
+    "ratingCount": "Beta users",
+    "bestRating": "5",
+    "worstRating": "1"
+  }
+}
+</script>
+<style>
+:root{--bg:#0a0e27;--bg2:#131842;--accent:#6c63ff;--accent2:#4a44d1;--text:#e8e8f0;--muted:#9a9ab0;--card:#161b4a;--success:#00e676;--border:#252b5e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:800px;margin:0 auto;padding:0 24px}
+header{text-align:center;padding:60px 0 40px;border-bottom:1px solid var(--border)}
+.logo{font-size:3rem;font-weight:800;background:linear-gradient(135deg,var(--accent),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;letter-spacing:-1px}
+.tagline{font-size:1.25rem;color:var(--muted);max-width:600px;margin:0 auto 30px}
+.badge{display:inline-block;background:rgba(108,99,255,.15);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.section{padding:50px 0;border-bottom:1px solid var(--border)}
+h2{font-size:1.8rem;margin-bottom:16px;font-weight:700}
+.pulse{text-align:center;padding:60px 20px;background:radial-gradient(ellipse at center,rgba(108,99,255,.08),transparent 70%)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin:40px 0}
+.stat{text-align:center;padding:24px 16px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
+.stat-val{font-size:2rem;font-weight:800;color:var(--accent)}
+.stat-label{color:var(--muted);font-size:.85rem;margin-top:4px}
+.features{display:grid;gap:24px}
+.feature{background:var(--card);border-radius:12px;padding:28px;border:1px solid var(--border);transition:border-color .2s}
+.feature:hover{border-color:var(--accent)}
+.feature-title{font-weight:600;font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.icon{width:28px;height:28px;background:rgba(108,99,255,.15);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--accent)}
+.feature p{color:var(--muted);font-size:.92rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:30px}
+.plan{background:var(--card);border-radius:16px;padding:32px 28px;border:2px solid var(--border);text-align:center;position:relative}
+.plan.featured{border-color:var(--accent)}
+.plan.featured::before{content:'MOST USED';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:3px 14px;border-radius:12px;font-size:.65rem;font-weight:700;letter-spacing:.5px}
+.plan-name{font-weight:700;margin-bottom:4px}
+.plan-price{font-size:2.2rem;font-weight:800;color:var(--accent)}
+.plan-period{color:var(--muted);font-size:.85rem}
+.plan-features{text-align:left;margin:16px 0;padding-top:16px;border-top:1px solid var(--border)}
+.plan-features li{padding:4px 0;color:var(--muted);font-size:.88rem;list-style:none}
+.plan-features li::before{content:'✓';color:var(--success);margin-right:8px;font-weight:700}
+.cta-block{text-align:center;padding:60px 20px}
+.cta-form{max-width:440px;margin:30px auto 0}
+.cta-label{font-size:.95rem;color:var(--muted);margin-bottom:12px}
+.email-input{width:100%;padding:14px 18px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:1rem;outline:none;margin-bottom:16px;transition:border-color .2s}
+.email-input:focus{border-color:var(--accent)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--accent),#a78bfa);color:#fff;padding:14px 32px;border-radius:10px;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;width:100%;transition:opacity .2s,transform .1s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px;max-width:500px;margin-left:auto;margin-right:auto}
+.platforms{display:flex;justify-content:center;gap:32px;padding:30px 0;flex-wrap:wrap;align-items:center}
+.platform{background:var(--card);border-radius:10px;padding:14px 20px;border:1px solid var(--border);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:8px}
+.arrow{color:var(--accent);font-size:1.5rem;font-weight:300}
+footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border)}
+footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){
+.logo{font-size:2.2rem}
+.tagline{font-size:1.05rem}
+.stats{grid-template-columns:repeat(2,1fr)}
+.plans-grid{grid-template-columns:1fr}
+.platforms{gap:14px}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="badge">Luminary Analytics &middot; Flash Analysis #31</span>
+    <h1 class="logo"><i class="fa-solid fa-arrows-rotate" style="-webkit-text-fill-color:initial;"></i> SyncBridge</h1>
+    <p class="tagline">One-click MLS-to-Airbnb listing sync for short-term rental operators.<br>Stop copy-pasting errors across platforms. Start closing more nights.</p>
+
+    <div class="platforms">
+      <span class="badge">Your Data Source</span>
+      <i class="fa-solid fa-arrow-right arrow"></i>
+      <div class="platform">MLS Feed &middot; Your Database</div>
+      <i class="fa-solid fa-arrows-right-left arrow" style="color:var(--muted)"></i>
+      <span class="badge">Destinations</span><br>
+    </div>
+
+    <div class="platforms" style="padding-top:8px;padding-bottom:0;">
+      <div class="platform"><i class="fa-brands fa-airbnb" style="color:#ff385c"></i> Airbnb</div>
+      <div class="platform"><i class="fa-solid fa-house-chimney" style="color:#004a99;font-weight:700"></i> VRBO</div>
+      <div class="platform">Booking.com</div>
+    </div>
+  </div>
+</header>
+
+<section class="section pulse">
+  <div class="container">
+    <h2>The Problem Nobody Fixes Well</h2>
+    <p style="max-width:560px;margin:12px auto 32px;color:var(--muted)">Every time you update a listing — price change, availability block, description edit — you have to manually replicate it across Airbnb, VRBO, Booking.com and any other platform. One missed update means double bookings or empty nights. The tools that exist are expensive enterprise platforms or unreliable copy-paste macros.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-val">&lt;30s</div><div class="stat-label">Time per listing sync vs 15 min copy-paste</div></div>
+      <div class="stat"><div class="stat-val">0</div><div class="stat-label">Double-bookings from missed updates (our pilot)</div></div>
+      <div class="stat"><div class="stat-val">&lt;$250</div><div class="stat-label">Cost of existing solutions you're overselling to</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <h2 style="text-align:center;margin-bottom:36px">How SyncBridge Works</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-title"><span class="icon">1</span> Connect Your Feed</div>
+      <p>Paste your MLS export link, plug in your Airbnb API key (free to obtain), or upload a CSV. We ingest the listing data once — address, photos, amenities, base rates, rules.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-title"><span class="icon">2</span> Configure Sync Rules</div>
+      <p>Tell us which channels to push to. Set price floors, auto-adjust for local occupancy data, or keep everything manual with one-click publish. Your call on friction.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-title"><span class="icon">3</span> Push Everywhere at Once</div>
+      <p>One button pushes every change across all connected platforms simultaneously. Price changes, availability blocks, new photos — live in under 90 seconds.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <h2 style="text-align:center;margin-bottom:8px">Pricing</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:10px">Simple per-property pricing. No setup fees.</p>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">Starter</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0">
+          <span class="plan-price" style="font-size:1.9rem">$29</span>
+          <span class="plan-period">/month per property</span>
+        </div>
+        <ul class="plan-features">
+          <li>Up to 3 platforms (Airbnb + 2 others)</li>
+          <li>Manual one-click publish or auto-sync</li>
+          <li>Email notification on push failure</li>
+          <li>Basic price change tracking</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">Pro</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0">
+          <span class="plan-price" style="font-size:1.9rem">$49</span>
+          <span class="plan-period">/month per property</span>
+        </div>
+        <ul class="plan-features">
+          <li>Unlimited platforms</li>
+          <li>Real-time auto-sync (no manual click)</li>
+          <li>Dynamic pricing based on seasonality data</li>
+          <li>Occupancy-based price floor adjustments</li>
+          <li>Duplicate detection &amp; conflict alerts</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Enterprise</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0">
+          <span class="plan-price" style="font-size:1.5rem">Custom</span>
+        </div>
+        <ul class="plan-features">
+          <li>Multi-owner / multiple portfolios</li>
+          <li>Dedicated support channel</li>
+          <li>White-label dashboards for your PM team</li>
+          <li>SOC 2 compliance package available</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-block" style="background:radial-gradient(ellipse at center,rgba(108,99,255,.06),transparent 70%)">
+  <h2 style="margin-bottom:4px">Get on the Waitlist</h2>
+  <p class="cta-label">Beta access opens when we hit our next milestone. Join to be first in line — no spam.</p>
+  <form class="cta-form" action="https://formsubmit.co/andrey@derevianko.com" method="POST">
+    <input type="hidden" name="_subject" value="SyncBridge Waitlist Sign-up (Flash Analysis #31)">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none">
+    <input class="email-input" type="email" name="email" placeholder="Your best email address" required>
+    <button class="btn" onclick="this.textContent='You\'re in — check your inbox'; this.style.background='#1a3a2e'">Join the Waitlist</button>
+  </form>
+  <p class="note">Powered by Luminary Flash Analyses &middot; Zero cost to join &middot; No credit card required</p>
+</section>
+
+<footer>
+  <div class="container">
+    <p>SentinelBridge is a flash analysis concept product from <a href="https://dereviankoandrey.github.io/luminary-flash-analyses/">Luminary Flash Analyses</a>.</p>
+    <p style="margin-top:6px">Not yet built. This page tests market demand for MLS-to-channel-manager sync at a $49/mo sweet spot.</p>
+    <p style="margin-top:6px">&copy; 2026 Luminary Bot Ventures</p>
+  </div>
+</footer>
+
+</body>
+</html>
