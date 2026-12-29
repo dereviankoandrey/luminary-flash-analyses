@@ -1,5 +1,5 @@
 # STR Compliance Verification MCP Server — Dependencies
-fastapi>=0.115.0,<1
-mcp[server]>=1.0.0  # Model Context Protocol (includes fastmcp)
-uvicorn>=0.34.0
+fastapi>=0.168.5,<1
+mcp[server]>=2.4.1  # Model Context Protocol (includes fastmcp)
+uvicorn>=0.58.0
 
